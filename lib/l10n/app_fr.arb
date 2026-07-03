@@ -1,0 +1,422 @@
+{
+  "@@locale": "fr",
+  "appName": "Kalan",
+  "tagline": "La tech, dans ta langue",
+  "navLogin": "Connexion",
+  "navRegister": "S'inscrire",
+  "heroBadge": "La tech, dans ta langue",
+  "heroLine1": "Apprends à coder",
+  "heroLine2": "en Français & Bambara",
+  "heroSub": "Java, Flutter, SQL — des cours pensés pour l'Afrique et sa diaspora.",
+  "btnStartFree": "Commencer gratuitement",
+  "btnBrowse": "En savoir plus",
+  "whyTitle": "Pourquoi Kalan ?",
+  "feat1": "Dans ta langue maternelle",
+  "feat1Sub": "Bambara, Français, Wolof et plus. Comprends vraiment.",
+  "feat2": "Fonctionne sans connexion",
+  "feat2Sub": "Télécharge les leçons, apprends sans internet.",
+  "feat3": "Sur tous tes appareils",
+  "feat3Sub": "iPhone, Android, PC ou tablette.",
+  "popularCourses": "Cours populaires",
+  "course1Title": "Java pour débutants",
+  "course2Title": "Flutter — app mobile",
+  "course3Title": "SQL & bases de données",
+  "lessonCount": "{count} leçons",
+  "@lessonCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "badgeFree": "Gratuit",
+  "badgePro": "Pro",
+  "ctaTitle": "Prêt à commencer ?",
+  "ctaSub": "Rejoins des milliers d'apprenants africains. Les 3 premières leçons sont gratuites.",
+  "ctaBtn": "Créer un compte gratuit",
+  "chooseLanguage": "Choisir la langue",
+  "homeTab": "Accueil",
+  "catalogTab": "Catalogue",
+  "learningTab": "Apprentissage",
+  "profileTab": "Profil",
+  "continueLesson": "Reprendre",
+  "lessonProgress": "Leçon {current} / {total}",
+  "@lessonProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonNotes": "Notes",
+  "lessonQuiz": "Quiz",
+  "lessonForum": "Forum",
+  "unlockCourse": "Débloquer — {price}",
+  "@unlockCourse": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentTitle": "Choisir un moyen de paiement",
+  "payWave": "Payer avec Wave",
+  "payOrangeMoney": "Payer avec Orange Money",
+  "payCard": "Payer par carte bancaire",
+  "payPaypal": "Payer avec PayPal",
+  "errorGeneric": "Une erreur s'est produite. Réessaie.",
+  "retry": "Réessayer",
+  "loading": "Chargement...",
+  "search": "Rechercher un cours...",
+  "levelBeginner": "Débutant",
+  "levelIntermediate": "Intermédiaire",
+  "levelAdvanced": "Avancé",
+  "logout": "Se déconnecter",
+  "settings": "Paramètres",
+  "darkMode": "Mode sombre",
+  "offlineMode": "Mode hors-ligne",
+  "loginTitle": "Connexion",
+  "registerTitle": "Créer un compte",
+  "loginWelcome": "Content de te revoir 👋",
+  "registerWelcome": "Rejoins des milliers d'apprenants africains 🌍",
+  "continueWithGoogle": "Continuer avec Google",
+  "orDivider": "ou",
+  "fieldName": "Nom complet",
+  "fieldNameHint": "Ousmane Traoré",
+  "fieldEmail": "Email",
+  "fieldEmailHint": "toi@example.com",
+  "fieldPassword": "Mot de passe",
+  "fieldPasswordHint": "••••••••",
+  "forgotPassword": "Mot de passe oublié ?",
+  "privacyPolicyAgree": "J'accepte la ",
+  "privacyPolicyLink": "politique de confidentialité",
+  "privacyPolicyOf": " de Kalan",
+  "mustAgreePrivacy": "Tu dois accepter la politique de confidentialité",
+  "btnLogin": "Se connecter",
+  "btnRegister": "Créer mon compte",
+  "noAccount": "Pas encore de compte ? ",
+  "alreadyAccount": "Déjà un compte ? ",
+  "loginSuccess": "Connexion réussie ✓",
+  "registerSuccess": "Compte créé ✓",
+  "googleComingSoon": "Google Sign-In — bientôt disponible",
+  "paymentsAccepted": "Paiements acceptés",
+  "fieldRequired": "Ce champ est requis",
+  "emailInvalid": "Email invalide",
+  "passwordTooShort": "Minimum 6 caractères",
+  "nameRequired": "Nom requis",
+  "fieldCountry": "Pays",
+  "fieldCountryHint": "Sélectionne ton pays",
+  "countryRequired": "Pays requis",
+  "greeting": "Bonjour, {name} 👋",
+  "@greeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "readyToLearn": "Prêt à apprendre ?",
+  "coursesInProgress": "Cours en cours",
+  "lessonsCompleted": "Leçons terminées",
+  "certificates": "Certificats",
+  "seeAll": "Tout voir",
+  "recommendedForYou": "Recommandés pour toi",
+  "comingSoon": "Bientôt disponible",
+  "lessons": "{count} leçons",
+  "@lessons": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogCourseCount": "{count} cours",
+  "@catalogCourseCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "students": "{count} étudiants",
+  "@students": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catalog": "Catalogue",
+  "filterAll": "Tous",
+  "filterAllLangs": "Toutes",
+  "filterTopic": "Sujet",
+  "filterLevel": "Niveau",
+  "filterLanguage": "Langue",
+  "filterFree": "Gratuit",
+  "filterReset": "Réinitialiser",
+  "topicAll": "Tous",
+  "topicJava": "Java",
+  "topicFlutter": "Flutter",
+  "topicSQL": "SQL",
+  "topicWeb": "Web",
+  "topicDevOps": "DevOps",
+  "levelAll": "Tous",
+  "langAll": "Toutes",
+  "courseNotFound": "Aucun cours trouvé",
+  "resetFilters": "Réinitialiser les filtres",
+  "instructorLabel": "Instructeur",
+  "continueLearning": "Reprendre",
+  "noResults": "Aucun résultat pour \"{query}\"",
+  "@noResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingUser": "Bonjour, {name} 👋",
+  "lessonsFraction": "{done}/{total} leçons",
+  "langFrancais": "Français",
+  "langBamanankan": "Bamanankan",
+  "langEnglish": "English",
+  "@greetingUser": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@lessonsFraction": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "course4Title": "Spring Boot — API REST",
+  "course5Title": "Git & GitHub",
+  "course6Title": "HTML & CSS",
+  "course7Title": "Flutter avancé — State",
+  "course8Title": "PostgreSQL pratique",
+  "courseDetail": "Détail du cours",
+  "courseBy": "Par {instructor}",
+  "courseRating": "{rating} · {count} étudiants",
+  "courseIncludes": "Ce cours inclut",
+  "includeVideo": "{count} leçons vidéo",
+  "includeQuiz": "Quiz par leçon",
+  "includeOffline": "Accès hors-ligne",
+  "includeCertificate": "Certificat de fin",
+  "aboutCourse": "À propos du cours",
+  "lessonList": "Contenu du cours",
+  "freeLesson": "Gratuit",
+  "lockedLesson": "Verrouillé",
+  "enrollFree": "Commencer gratuitement",
+  "enrollPaid": "Accéder au cours — {price}",
+  "alreadyEnrolled": "Reprendre le cours",
+  "lessonDuration": "{min} min",
+  "priceXof": "{amount} FCFA",
+  "priceEur": "{amount} €",
+  "priceUsd": "{amount} $",
+  "shareButton": "Partager",
+  "course1Desc": "Apprends Java de zéro avec des exemples concrets tirés du quotidien africain. Variables, conditions, boucles, fonctions et objets — tout est expliqué simplement.",
+  "course2Desc": "Crée ta première application mobile Flutter en Bamanankan. Interface, navigation, état et connexion à une API REST.",
+  "course3Desc": "Maîtrise le SQL avec PostgreSQL. Requêtes, jointures, index et transactions expliqués avec des données du contexte africain.",
+  "course4Desc": "Construis une API REST complète avec Spring Boot, JPA et PostgreSQL. Authentification JWT incluse.",
+  "course5Desc": "Apprends Git et GitHub pour collaborer sur des projets de code. Branches, pull requests et résolution de conflits.",
+  "course6Desc": "Crée des pages web modernes avec HTML5 et CSS3. Flexbox, Grid et design responsive pour mobile.",
+  "course7Desc": "Maîtrise la gestion d'état avec Riverpod dans Flutter. Providers, notifiers et architecture propre.",
+  "course8Desc": "Pratique avancée de PostgreSQL — fonctions, triggers, vues matérialisées et optimisation de requêtes.",
+  "@courseBy": {
+    "placeholders": {
+      "instructor": {
+        "type": "String"
+      }
+    }
+  },
+  "@courseRating": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@includeVideo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@enrollPaid": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@lessonDuration": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "@priceXof": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@priceEur": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@priceUsd": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonPlayer": "Lecteur",
+  "tabNotes": "Notes",
+  "tabQuiz": "Quiz",
+  "tabForum": "Forum",
+  "lessonCompleted": "Leçon terminée ✓",
+  "nextLesson": "Leçon suivante",
+  "previousLesson": "Leçon précédente",
+  "markComplete": "Marquer comme terminée",
+  "quizQuestion": "Question {current} / {total}",
+  "quizCorrect": "Bonne réponse ! 🎉",
+  "quizWrong": "Mauvaise réponse",
+  "quizNext": "Question suivante",
+  "quizFinish": "Terminer le quiz",
+  "quizScore": "Score : {score}/{total}",
+  "forumAskQuestion": "Pose ta question...",
+  "forumSend": "Envoyer",
+  "forumNoQuestions": "Sois le premier à poser une question !",
+  "notesSummary": "Résumé",
+  "notesKeyPoints": "Points clés",
+  "notesExercise": "Exercice pratique",
+  "videoLoading": "Chargement de la vidéo...",
+  "lockedLessonTitle": "Leçon verrouillée",
+  "lockedLessonMsg": "Débloque le cours pour accéder à cette leçon.",
+  "unlockNow": "Débloquer maintenant",
+  "@quizQuestion": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@quizScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "profileTitle": "Mon profil",
+  "profileEditBtn": "Modifier",
+  "profileMemberSince": "Membre depuis {date}",
+  "profileStats": "Mes statistiques",
+  "profileCoursesTotal": "Cours suivis",
+  "profileLessonsTotal": "Leçons terminées",
+  "profileCertificates": "Certificats",
+  "profileHoursLearned": "Heures d'apprentissage",
+  "profileMyCourses": "Mes cours",
+  "profileMyCertificates": "Mes certificats",
+  "profileNoCertificates": "Aucun certificat pour l'instant",
+  "profileNoCertificatesDesc": "Termine un cours pour obtenir ton premier certificat !",
+  "profileSettings": "Paramètres",
+  "profileLanguage": "Langue de l'application",
+  "profileNotifications": "Notifications",
+  "profileDownloads": "Téléchargements hors-ligne",
+  "profilePrivacy": "Politique de confidentialité",
+  "profileHelp": "Aide & Support",
+  "profileLogout": "Se déconnecter",
+  "profileDeleteAccount": "Supprimer mon compte",
+  "profileCountry": "Pays",
+  "profileVersion": "Version {version}",
+  "progressPercent": "{pct}% complété",
+  "@profileMemberSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@profileVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "@progressPercent": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "myLearningTitle": "Mon apprentissage",
+  "tabInProgress": "En cours",
+  "tabCompleted": "Terminés",
+  "tabCertificates": "Certificats",
+  "noCoursesInProgress": "Aucun cours en cours",
+  "noCoursesInProgressDesc": "Commence un cours pour le voir ici.",
+  "noCoursesCompleted": "Aucun cours terminé",
+  "noCoursesCompletedDesc": "Continue d'apprendre pour terminer ton premier cours !",
+  "noCertificatesYet": "Aucun certificat pour l'instant",
+  "noCertificatesYetDesc": "Termine un cours pour obtenir ton certificat.",
+  "downloadCertificate": "Télécharger",
+  "shareCertificate": "Partager",
+  "completedOn": "Terminé le {date}",
+  "resumeCourse": "Reprendre",
+  "startCourse": "Commencer",
+  "courseCompleteLabel": "Terminé ✓",
+  "exploreCourses": "Explorer les cours",
+  "@completedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "searchCountry": "Rechercher un pays...",
+  "errorEmailInUse": "Cet email est déjà utilisé",
+  "errorWrongCredentials": "Email ou mot de passe incorrect",
+  "errorNoInternet": "Pas de connexion internet",
+  "errorServerSlow": "Serveur en démarrage, attends 30 secondes et réessaie",
+  "errorGenericRetry": "Une erreur s'est produite. Réessaie.",
+  "errorNameRequired": "Nom requis",
+  "errorCountryRequired": "Pays requis",
+  "errorEmailInvalid": "Email invalide",
+  "errorPasswordTooShort": "Minimum 6 caractères",
+  "errorMustAgreePrivacy": "Tu dois accepter la politique de confidentialité",
+  "googleSignInCancelled": "Connexion Google annulée",
+  "successLogin": "Connexion réussie ✓",
+  "successRegister": "Compte créé ✓",
+  "errorTimeout": "Délai dépassé. Vérifie ta connexion.",
+  "errorUnknown": "Erreur inconnue. Réessaie."
+}

@@ -1,0 +1,78 @@
+name: kalan
+description: Learn tech in your language — Java, Flutter, and web dev for Africa and the diaspora.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  equatable: ^2.0.5
+  country_picker: ^2.0.26
+
+  # Navigation
+  go_router: ^13.0.0
+
+  # State management
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+
+  # Network
+  dio: ^5.4.0
+  retrofit: ^4.1.0
+
+  # Local storage
+  hive_flutter: ^1.1.0
+  shared_preferences: ^2.2.3
+
+  # Auth
+  google_sign_in: ^6.2.1
+  flutter_secure_storage: ^9.0.0
+
+  # Media
+  video_player: ^2.8.3
+  chewie: ^1.7.4
+  cached_network_image: ^3.3.1
+
+  # Payments
+  flutter_stripe: ^10.1.1
+
+  # UI
+  flutter_svg: ^2.0.10+1
+  lottie: ^3.1.0
+  shimmer: ^3.0.0
+
+  # Localization helpers
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  build_runner: ^2.4.9
+  riverpod_generator: ^2.3.10
+  retrofit_generator: ^8.1.0
+  hive_generator: ^2.0.1
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - assets/images/
+    - assets/icons/
+
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+        - asset: assets/fonts/Poppins-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Poppins-SemiBold.ttf
+          weight: 600
+
+shared_preferences: ^2.5.3
