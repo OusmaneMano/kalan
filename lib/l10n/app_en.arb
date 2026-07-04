@@ -418,5 +418,27 @@
   "successLogin": "Login successful ✓",
   "successRegister": "Account created ✓",
   "errorTimeout": "Request timed out. Check your connection.",
-  "errorUnknown": "Unknown error. Please try again."
+  "errorUnknown": "Unknown error. Please try again.",
+  "onboardingTitle": "In which language do you want to learn?",
+  "onboardingSubtitle": "You can change this in settings at any time.",
+  "onboardingContinue": "Continue",
+  "learningLanguage": "Learning language",
+  "learningLanguageDesc": "Courses and videos will be in this language",
+  "changeLearningLanguage": "Change learning language",
+  "noCoursesInLanguage": "No courses available in {language} yet.",
+  "noCoursesInLanguageDesc": "We are working on adding more courses. Try another language.",
+  "langFr": "French",
+  "langEn": "English",
+  "langBm": "Bambara",
+  "langWo": "Wolof",
+  "langPt": "Portuguese",
+  "langHa": "Hausa",
+  "langSw": "Kiswahili",
+  "@noCoursesInLanguage": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -230,6 +230,15 @@ class ApiService {
     return response.data as Map<String, dynamic>;
   }
 
+  // ── Quiz ─────────────────────────────────────────────────────────────────────
+  Future<List<Map<String, dynamic>>> getQuiz(int lessonId, {String lang = 'fr'}) async {
+    final response = await _dio.get('/lessons/$lessonId/quiz',
+      queryParameters: {'lang': lang});
+    return (response.data as List)
+      .map((q) => q as Map<String, dynamic>)
+      .toList();
+  }
+
   // ── Helpers ───────────────────────────────────────────────────────────────
   static const String baseUrl = AppConfig.baseUrl;
 }

@@ -5,6 +5,8 @@ import 'package:kalan/l10n/app_localizations.dart';
 import 'package:kalan/core/providers/locale_provider.dart';
 import 'package:kalan/shared/lang_meta.dart';
 import 'package:kalan/core/providers/auth_provider.dart';
+import 'package:kalan/core/providers/learning_language_provider.dart';
+import 'onboarding_page.dart';
 import 'package:kalan/core/services/api_service.dart';
 import 'home_page.dart';
 
@@ -117,9 +119,13 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       _showSnack(_isLogin ? l.successLogin : l.successRegister, isError: false);
       await Future.delayed(const Duration(milliseconds: 600));
       if (!mounted) return;
+      // First time → onboarding, returning user → home
+      final onboardingDone = ref.read(onboardingProvider);
       Navigator.pushAndRemoveUntil(
         context,
-        MaterialPageRoute(builder: (_) => const HomePage()),
+        MaterialPageRoute(builder: (_) => onboardingDone
+          ? const HomePage()
+          : const OnboardingPage()),
         (route) => false,
       );
     } else {
@@ -142,9 +148,13 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       _showSnack(l.successLogin, isError: false);
       await Future.delayed(const Duration(milliseconds: 600));
       if (!mounted) return;
+      // First time → onboarding, returning user → home
+      final onboardingDone = ref.read(onboardingProvider);
       Navigator.pushAndRemoveUntil(
         context,
-        MaterialPageRoute(builder: (_) => const HomePage()),
+        MaterialPageRoute(builder: (_) => onboardingDone
+          ? const HomePage()
+          : const OnboardingPage()),
         (route) => false,
       );
     } else {

@@ -4,6 +4,7 @@ import 'package:kalan/l10n/app_localizations.dart';
 import '../../../../core/providers/locale_provider.dart';
 import '../../../../shared/lang_meta.dart';
 import 'catalog_page.dart';
+export 'catalog_page.dart' show ApiCourse, coursesProvider;
 import 'package:kalan/core/providers/auth_provider.dart';
 import 'my_learning_page.dart';
 import 'profile_page.dart';

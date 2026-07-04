@@ -418,5 +418,27 @@
   "successLogin": "Connexion réussie ✓",
   "successRegister": "Compte créé ✓",
   "errorTimeout": "Délai dépassé. Vérifie ta connexion.",
-  "errorUnknown": "Erreur inconnue. Réessaie."
+  "errorUnknown": "Erreur inconnue. Réessaie.",
+  "onboardingTitle": "Dans quelle langue veux-tu apprendre ?",
+  "onboardingSubtitle": "Tu pourras changer ça dans les paramètres.",
+  "onboardingContinue": "Continuer",
+  "learningLanguage": "Langue d'apprentissage",
+  "learningLanguageDesc": "Les cours et vidéos seront dans cette langue",
+  "changeLearningLanguage": "Changer la langue d'apprentissage",
+  "noCoursesInLanguage": "Aucun cours disponible en {language} pour l'instant.",
+  "noCoursesInLanguageDesc": "Nous travaillons à ajouter plus de cours. Essaie une autre langue.",
+  "langFr": "Français",
+  "langEn": "English",
+  "langBm": "Bamanankan",
+  "langWo": "Wolof",
+  "langPt": "Português",
+  "langHa": "Hausa",
+  "langSw": "Kiswahili",
+  "@noCoursesInLanguage": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  }
 }
