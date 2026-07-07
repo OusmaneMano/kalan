@@ -173,7 +173,13 @@ class AuthNotifier extends StateNotifier<AuthState> {
   // ── Logout ────────────────────────────────────────────────────────────────
   Future<void> logout() async {
     final prefs = await SharedPreferences.getInstance();
+    // Keep learning language preference but clear session
+    final learningLang = prefs.getString('kalan_learning_lang');
     await prefs.clear();
+    // Restore learning language after clear
+    if (learningLang != null) {
+      await prefs.setString('kalan_learning_lang', learningLang);
+    }
     await _api.signOutGoogle();
     _api.clearToken();
     state = const AuthState();

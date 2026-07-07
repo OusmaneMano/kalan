@@ -81,7 +81,6 @@ final coursesProvider = FutureProvider.family<List<ApiCourse>, String>(
     final langCode = ref.watch(localeProvider).languageCode;
     final country  = ref.watch(authProvider).country ?? '';
     final data = await ApiService().getCourses(
-      language: learningLang,
       lang:     langCode,
       country:  country,
     );

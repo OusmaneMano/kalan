@@ -38,15 +38,54 @@ class _ProfileCourse {
 }
 
 const _myCourses = [
-  _ProfileCourse(id:'1', language:'Français',   completed:4,  total:12, color:Color(0xFF7F77DD), icon:Icons.coffee_rounded,       isFree:true),
-  _ProfileCourse(id:'2', language:'Bamanankan', completed:2,  total:18, color:Color(0xFF1D9E75), icon:Icons.phone_android_rounded, isFree:false),
-  _ProfileCourse(id:'3', language:'Français',   completed:10, total:10, color:Color(0xFF185FA5), icon:Icons.storage_rounded,       isFree:true, completedDate:'15 juin 2026'),
+  _ProfileCourse(id:'1', language:'fr', completed:4,  total:12, color:Color(0xFF7F77DD), icon:Icons.coffee_rounded,       isFree:true),
+  _ProfileCourse(id:'2', language:'bm', completed:2,  total:18, color:Color(0xFF1D9E75), icon:Icons.phone_android_rounded, isFree:false),
+  _ProfileCourse(id:'3', language:'fr', completed:10, total:10, color:Color(0xFF185FA5), icon:Icons.storage_rounded,       isFree:true, completedDate:'15 juin 2026'),
 ];
 
 final profileStatsProvider = FutureProvider<Map<String, dynamic>>((ref) async {
   return ApiService().getProfile();
 });
 
+// ── Stats row ─────────────────────────────────────────────────────────────────
+class _StatsRow extends StatelessWidget {
+  final List<(String, String)> items;
+  const _StatsRow({required this.items});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+      ),
+      child: Row(
+        children: items.asMap().entries.map((e) {
+          final i    = e.key;
+          final item = e.value;
+          return Expanded(child: Row(children: [
+            Expanded(child: Column(children: [
+              Text(item.$1, style: const TextStyle(fontSize: 16,
+                fontWeight: FontWeight.w700, color: Colors.white)),
+              const SizedBox(height: 2),
+              Text(item.$2, style: const TextStyle(fontSize: 9,
+                color: Colors.white54),
+                textAlign: TextAlign.center, maxLines: 2,
+                overflow: TextOverflow.ellipsis),
+            ])),
+            if (i < items.length - 1)
+              Container(width: 0.5, height: 32,
+                color: Colors.white.withValues(alpha: 0.15)),
+          ]));
+        }).toList(),
+      ),
+    );
+  }
+}
+
+// ── Page ─────────────────────────────────────────────────────────────────────
 class ProfilePage extends ConsumerStatefulWidget {
   const ProfilePage({super.key});
   @override
@@ -118,8 +157,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
         return SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
+            child: Column(mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
@@ -164,8 +202,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
         return SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
+            child: Column(mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
@@ -175,15 +212,22 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
                       color: Color(0xFF1A1A1A)))),
                 const Divider(height: 1, color: _kBorder),
                 ...kLearningLanguages.map((lang) {
-                  final active = lang.code == currentCode;
+                  final active   = lang.code == currentCode;
+                  final subtitle = lang.code == 'bm'
+                    ? l.bambaraNoteInfo
+                    : lang.code == 'en'
+                    ? l.enCoursesAvailable
+                    : l.frCoursesAvailable;
+                  final subColor = lang.code == 'bm'
+                    ? _kWarning : _kAccent;
                   return ListTile(
                     leading: Text(lang.flag, style: const TextStyle(fontSize: 24)),
                     title: Text(lang.nativeName,
                       style: TextStyle(fontSize: 14,
                         fontWeight: active ? FontWeight.w600 : FontWeight.w400,
                         color: active ? _kPrimary : const Color(0xFF1A1A1A))),
-                    subtitle: Text(lang.availableCourses,
-                      style: const TextStyle(fontSize: 11, color: _kTextMuted)),
+                    subtitle: Text(subtitle,
+                      style: TextStyle(fontSize: 11, color: subColor)),
                     trailing: active
                       ? const Icon(Icons.check_rounded, color: _kPrimary, size: 18)
                       : null,
@@ -204,22 +248,21 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
-    final langCode  = ref.watch(localeProvider).languageCode;
-    final langIndex = kSupportedLangs.indexWhere((lg) => lg.code == langCode);
-    final lang = kSupportedLangs[langIndex < 0 ? 0 : langIndex];
+    final l            = AppLocalizations.of(context)!;
+    final langCode     = ref.watch(localeProvider).languageCode;
+    final langIndex    = kSupportedLangs.indexWhere((lg) => lg.code == langCode);
+    final lang         = kSupportedLangs[langIndex < 0 ? 0 : langIndex];
     final learningCode = ref.watch(learningLanguageProvider);
     final learningLang = kLearningLanguages.firstWhere(
-      (lg) => lg.code == learningCode,
-      orElse: () => kLearningLanguages.first,
-    );
+      (lg) => lg.code == learningCode, orElse: () => kLearningLanguages.first);
+    final statsAsync   = ref.watch(profileStatsProvider);
 
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F0),
       body: NestedScrollView(
         headerSliverBuilder: (_, __) => [
           SliverAppBar(
-            expandedHeight: 240,
+            expandedHeight: 180,
             pinned: true,
             backgroundColor: _kDark,
             elevation: 0,
@@ -227,7 +270,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
             flexibleSpace: FlexibleSpaceBar(
               background: Container(
                 color: _kDark,
-                padding: const EdgeInsets.fromLTRB(24, 60, 24, 16),
+                padding: const EdgeInsets.fromLTRB(24, 56, 24, 12),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.end,
                   mainAxisSize: MainAxisSize.min,
@@ -235,104 +278,82 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
                     Row(children: [
                       Stack(children: [
                         Container(
-                          width: 64, height: 64,
+                          width: 56, height: 56,
                           decoration: BoxDecoration(
                             color: _kPrimary.withValues(alpha: 0.3),
                             shape: BoxShape.circle,
                             border: Border.all(color: _kPrimaryLight, width: 2),
                           ),
-                          child: Center(
-                            child: Text(
-                              (ref.watch(authProvider).fullName ?? 'M')
-                                .substring(0, 1).toUpperCase(),
-                              style: const TextStyle(fontSize: 26,
-                                fontWeight: FontWeight.w700, color: Colors.white)),
-                          ),
+                          child: Center(child: Text(
+                            (ref.watch(authProvider).fullName ?? 'M')
+                              .substring(0, 1).toUpperCase(),
+                            style: const TextStyle(fontSize: 22,
+                              fontWeight: FontWeight.w700, color: Colors.white))),
                         ),
                         Positioned(bottom: 0, right: 0,
-                          child: Container(
-                            width: 20, height: 20,
+                          child: Container(width: 18, height: 18,
                             decoration: const BoxDecoration(
                               color: _kAccent, shape: BoxShape.circle),
                             child: const Icon(Icons.check_rounded,
-                              size: 12, color: Colors.white),
-                          )),
+                              size: 11, color: Colors.white))),
                       ]),
-                      const SizedBox(width: 16),
+                      const SizedBox(width: 14),
                       Expanded(child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(ref.watch(authProvider).fullName ?? 'Mano',
-                            style: const TextStyle(fontSize: 18,
+                            style: const TextStyle(fontSize: 16,
                               fontWeight: FontWeight.w700, color: Colors.white)),
                           Text(ref.watch(authProvider).email ?? '',
-                            style: const TextStyle(fontSize: 12, color: Colors.white60)),
-                          const SizedBox(height: 4),
+                            style: const TextStyle(fontSize: 11, color: Colors.white60)),
                           Text(l.profileMemberSince('Juillet 2026'),
-                            style: const TextStyle(fontSize: 11, color: Colors.white38)),
+                            style: const TextStyle(fontSize: 10, color: Colors.white38)),
                         ],
                       )),
-                      GestureDetector(
-                        onTap: () {},
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                          decoration: BoxDecoration(
-                            border: Border.all(color: Colors.white.withValues(alpha: 0.3)),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Text(l.profileEditBtn,
-                            style: const TextStyle(fontSize: 12,
-                              color: Colors.white70, fontWeight: FontWeight.w500)),
-                        ),
-                      ),
+
                     ]),
-                    const SizedBox(height: 10),
-                    Consumer(builder: (context, ref, _) {
-                      final stats = ref.watch(profileStatsProvider);
-                      return Container(
-                        padding: const EdgeInsets.symmetric(vertical: 8),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.06),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
-                        ),
-                        child: stats.when(
-                          loading: () => const Center(child: SizedBox(height: 40,
-                            child: CircularProgressIndicator(
-                              color: Colors.white54, strokeWidth: 2))),
-                          error: (_, __) => Row(children: [
-                            _statItem('—', l.profileCoursesTotal), _vdiv(),
-                            _statItem('—', l.profileLessonsTotal), _vdiv(),
-                            _statItem('—', l.profileCertificates), _vdiv(),
-                            _statItem('—', l.profileHoursLearned),
-                          ]),
-                          data: (data) => Row(children: [
-                            _statItem('${data['coursesEnrolled'] ?? 0}',
-                              l.profileCoursesTotal), _vdiv(),
-                            _statItem('${data['coursesEnrolled'] ?? 0}',
-                              l.profileLessonsTotal), _vdiv(),
-                            _statItem('${data['coursesCompleted'] ?? 0}',
-                              l.profileCertificates), _vdiv(),
-                            _statItem('0h', l.profileHoursLearned),
-                          ]),
-                        ),
-                      );
-                    }),
                   ],
                 ),
               ),
             ),
-            bottom: TabBar(
-              controller: _tabs,
-              labelColor: _kPrimaryLight,
-              unselectedLabelColor: Colors.white54,
-              indicatorColor: _kPrimaryLight,
-              indicatorWeight: 2,
-              labelStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-              tabs: [
-                Tab(text: l.profileMyCourses),
-                Tab(text: l.profileSettings),
-              ],
+            bottom: PreferredSize(
+              preferredSize: const Size.fromHeight(100),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                // Stats strip
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+                  child: statsAsync.when(
+                    loading: () => const SizedBox(height: 56,
+                      child: Center(child: CircularProgressIndicator(
+                        color: Colors.white54, strokeWidth: 2))),
+                    error: (_, __) => _StatsRow(items: [
+                      ('—', l.profileCoursesTotal),
+                      ('—', l.profileLessonsTotal),
+                      ('—', l.profileCertificates),
+                      ('—', l.profileHoursLearned),
+                    ]),
+                    data: (data) => _StatsRow(items: [
+                      ('${data['coursesEnrolled'] ?? 0}', l.profileCoursesTotal),
+                      ('${data['coursesEnrolled'] ?? 0}', l.profileLessonsTotal),
+                      ('${data['coursesCompleted'] ?? 0}', l.profileCertificates),
+                      ('0h', l.profileHoursLearned),
+                    ]),
+                  ),
+                ),
+                // Tab bar
+                TabBar(
+                  controller: _tabs,
+                  labelColor: _kPrimaryLight,
+                  unselectedLabelColor: Colors.white54,
+                  indicatorColor: _kPrimaryLight,
+                  indicatorWeight: 2,
+                  labelStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                  tabs: [
+                    Tab(text: l.profileMyCourses),
+                    Tab(text: l.profileSettings),
+                  ],
+                ),
+              ]),
             ),
           ),
         ],
@@ -357,21 +378,6 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
       ),
     );
   }
-
-  Widget _statItem(String value, String label) => Expanded(
-    child: Column(children: [
-      Text(value, style: const TextStyle(fontSize: 16,
-        fontWeight: FontWeight.w700, color: Colors.white)),
-      const SizedBox(height: 1),
-      Text(label, style: const TextStyle(fontSize: 9, color: Colors.white54),
-        textAlign: TextAlign.center, maxLines: 2,
-        overflow: TextOverflow.ellipsis),
-    ]),
-  );
-
-  Widget _vdiv() => Container(
-    width: 0.5, height: 32,
-    color: Colors.white.withValues(alpha: 0.15));
 }
 
 // ── My Courses tab ────────────────────────────────────────────────────────────
@@ -389,12 +395,12 @@ class _MyCoursesTab extends StatelessWidget {
     }
   }
 
-  String _localizedLang(String lang, AppLocalizations l) {
-    switch (lang) {
-      case 'Français':   return l.langFrancais;
-      case 'Bamanankan': return l.langBamanankan;
-      case 'English':    return l.langEnglish;
-      default:           return lang;
+  String _localizedLang(String code, AppLocalizations l) {
+    switch (code) {
+      case 'fr': return l.langFrancais;
+      case 'bm': return l.langBamanankan;
+      case 'en': return l.langEnglish;
+      default:   return code;
     }
   }
 
@@ -410,19 +416,15 @@ class _MyCoursesTab extends StatelessWidget {
         final done = c.isDone;
         return Container(
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: Colors.white,
+          decoration: BoxDecoration(color: Colors.white,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: _kBorder, width: 0.5),
-          ),
+            border: Border.all(color: _kBorder, width: 0.5)),
           child: Row(children: [
-            Container(
-              width: 48, height: 48,
+            Container(width: 48, height: 48,
               decoration: BoxDecoration(
                 color: c.color.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(12)),
-              child: Icon(c.icon, color: c.color, size: 24),
-            ),
+              child: Icon(c.icon, color: c.color, size: 24)),
             const SizedBox(width: 12),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(_title(c.id, l),
@@ -440,9 +442,7 @@ class _MyCoursesTab extends StatelessWidget {
                     value: c.progress,
                     backgroundColor: _kBorder,
                     valueColor: AlwaysStoppedAnimation(done ? _kAccent : c.color),
-                    minHeight: 5,
-                  ),
-                )),
+                    minHeight: 5))),
                 const SizedBox(width: 10),
                 Text(l.progressPercent(pct),
                   style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600,
@@ -451,11 +451,9 @@ class _MyCoursesTab extends StatelessWidget {
             ])),
             const SizedBox(width: 10),
             if (done)
-              Container(
-                padding: const EdgeInsets.all(6),
+              Container(padding: const EdgeInsets.all(6),
                 decoration: const BoxDecoration(color: _kAccentLight, shape: BoxShape.circle),
-                child: const Icon(Icons.workspace_premium_rounded, size: 18, color: _kAccent),
-              )
+                child: const Icon(Icons.workspace_premium_rounded, size: 18, color: _kAccent))
             else
               const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: _kTextMuted),
           ]),
@@ -475,15 +473,10 @@ class _SettingsTab extends StatelessWidget {
   final VoidCallback onLanguageTap, onLearningLanguageTap, onLogout;
 
   const _SettingsTab({
-    required this.l,
-    required this.lang,
-    required this.learningLang,
-    required this.notificationsOn,
-    required this.downloadsOn,
-    required this.onNotifToggle,
-    required this.onDownloadsToggle,
-    required this.onLanguageTap,
-    required this.onLearningLanguageTap,
+    required this.l, required this.lang, required this.learningLang,
+    required this.notificationsOn, required this.downloadsOn,
+    required this.onNotifToggle, required this.onDownloadsToggle,
+    required this.onLanguageTap, required this.onLearningLanguageTap,
     required this.onLogout,
   });
 
@@ -495,105 +488,63 @@ class _SettingsTab extends StatelessWidget {
 
         _sectionTitle(l.profileSettings),
         _settingsCard([
-          // Learning language
-          _SettingRow(
-            icon: Icons.school_rounded,
-            iconColor: _kAccent,
+          _SettingRow(icon: Icons.school_rounded, iconColor: _kAccent,
             title: l.learningLanguage,
             trailing: Row(mainAxisSize: MainAxisSize.min, children: [
               Text('${learningLang.flag} ${learningLang.nativeName}',
                 style: const TextStyle(fontSize: 12, color: _kTextMuted)),
               const SizedBox(width: 6),
-              const Icon(Icons.keyboard_arrow_right_rounded,
-                size: 18, color: _kTextMuted),
+              const Icon(Icons.keyboard_arrow_right_rounded, size: 18, color: _kTextMuted),
             ]),
-            onTap: onLearningLanguageTap,
-          ),
+            onTap: onLearningLanguageTap),
           _divider(),
-          // App UI language
-          _SettingRow(
-            icon: Icons.language_rounded,
-            iconColor: _kPrimary,
+          _SettingRow(icon: Icons.language_rounded, iconColor: _kPrimary,
             title: l.profileLanguage,
             trailing: Row(mainAxisSize: MainAxisSize.min, children: [
               Text('${lang.flag} ${lang.native}',
                 style: const TextStyle(fontSize: 12, color: _kTextMuted)),
               const SizedBox(width: 6),
-              const Icon(Icons.keyboard_arrow_right_rounded,
-                size: 18, color: _kTextMuted),
+              const Icon(Icons.keyboard_arrow_right_rounded, size: 18, color: _kTextMuted),
             ]),
-            onTap: onLanguageTap,
-          ),
+            onTap: onLanguageTap),
           _divider(),
-          // Notifications
-          _SettingRow(
-            icon: Icons.notifications_outlined,
-            iconColor: _kWarning,
+          _SettingRow(icon: Icons.notifications_outlined, iconColor: _kWarning,
             title: l.profileNotifications,
-            trailing: Switch(
-              value: notificationsOn,
-              onChanged: onNotifToggle,
-              activeColor: _kPrimary,
-            ),
-            onTap: null,
-          ),
+            trailing: Switch(value: notificationsOn, onChanged: onNotifToggle,
+              activeColor: _kPrimary),
+            onTap: null),
           _divider(),
-          // Downloads
-          _SettingRow(
-            icon: Icons.download_outlined,
-            iconColor: _kAccent,
+          _SettingRow(icon: Icons.download_outlined, iconColor: _kAccent,
             title: l.profileDownloads,
-            trailing: Switch(
-              value: downloadsOn,
-              onChanged: onDownloadsToggle,
-              activeColor: _kPrimary,
-            ),
-            onTap: null,
-          ),
+            trailing: Switch(value: downloadsOn, onChanged: onDownloadsToggle,
+              activeColor: _kPrimary),
+            onTap: null),
         ]),
 
         const SizedBox(height: 16),
-
         _settingsCard([
-          _SettingRow(
-            icon: Icons.privacy_tip_outlined,
-            iconColor: _kPrimary,
+          _SettingRow(icon: Icons.privacy_tip_outlined, iconColor: _kPrimary,
             title: l.profilePrivacy,
-            trailing: const Icon(Icons.keyboard_arrow_right_rounded,
-              size: 18, color: _kTextMuted),
-            onTap: () {},
-          ),
+            trailing: const Icon(Icons.keyboard_arrow_right_rounded, size: 18, color: _kTextMuted),
+            onTap: () {}),
           _divider(),
-          _SettingRow(
-            icon: Icons.help_outline_rounded,
-            iconColor: const Color(0xFF185FA5),
+          _SettingRow(icon: Icons.help_outline_rounded, iconColor: const Color(0xFF185FA5),
             title: l.profileHelp,
-            trailing: const Icon(Icons.keyboard_arrow_right_rounded,
-              size: 18, color: _kTextMuted),
-            onTap: () {},
-          ),
+            trailing: const Icon(Icons.keyboard_arrow_right_rounded, size: 18, color: _kTextMuted),
+            onTap: () {}),
         ]),
 
         const SizedBox(height: 16),
-
         _settingsCard([
-          _SettingRow(
-            icon: Icons.logout_rounded,
-            iconColor: _kError,
+          _SettingRow(icon: Icons.logout_rounded, iconColor: _kError,
             title: l.profileLogout,
-            trailing: const Icon(Icons.keyboard_arrow_right_rounded,
-              size: 18, color: _kTextMuted),
-            onTap: onLogout,
-          ),
+            trailing: const Icon(Icons.keyboard_arrow_right_rounded, size: 18, color: _kTextMuted),
+            onTap: onLogout),
           _divider(),
-          _SettingRow(
-            icon: Icons.delete_outline_rounded,
-            iconColor: _kError,
+          _SettingRow(icon: Icons.delete_outline_rounded, iconColor: _kError,
             title: l.profileDeleteAccount,
-            trailing: const Icon(Icons.keyboard_arrow_right_rounded,
-              size: 18, color: _kTextMuted),
-            onTap: () {},
-          ),
+            trailing: const Icon(Icons.keyboard_arrow_right_rounded, size: 18, color: _kTextMuted),
+            onTap: () {}),
         ]),
 
         const SizedBox(height: 20),
@@ -604,21 +555,16 @@ class _SettingsTab extends StatelessWidget {
     );
   }
 
-  Widget _sectionTitle(String title) => Padding(
+  Widget _sectionTitle(String t) => Padding(
     padding: const EdgeInsets.only(bottom: 8),
-    child: Text(title,
-      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700,
-        color: _kTextSecondary)),
-  );
+    child: Text(t, style: const TextStyle(fontSize: 13,
+      fontWeight: FontWeight.w700, color: _kTextSecondary)));
 
   Widget _settingsCard(List<Widget> children) => Container(
-    decoration: BoxDecoration(
-      color: Colors.white,
+    decoration: BoxDecoration(color: Colors.white,
       borderRadius: BorderRadius.circular(12),
-      border: Border.all(color: _kBorder, width: 0.5),
-    ),
-    child: Column(children: children),
-  );
+      border: Border.all(color: _kBorder, width: 0.5)),
+    child: Column(children: children));
 
   Widget _divider() => const Divider(height: 0.5, color: _kBorder, indent: 52);
 }
@@ -630,11 +576,8 @@ class _SettingRow extends StatelessWidget {
   final String title;
   final Widget trailing;
   final VoidCallback? onTap;
-  const _SettingRow({
-    required this.icon, required this.iconColor,
-    required this.title, required this.trailing,
-    required this.onTap,
-  });
+  const _SettingRow({required this.icon, required this.iconColor,
+    required this.title, required this.trailing, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -644,14 +587,11 @@ class _SettingRow extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         child: Row(children: [
-          Container(
-            width: 32, height: 32,
+          Container(width: 32, height: 32,
             decoration: BoxDecoration(
               color: iconColor.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Icon(icon, color: iconColor, size: 17),
-          ),
+              borderRadius: BorderRadius.circular(8)),
+            child: Icon(icon, color: iconColor, size: 17)),
           const SizedBox(width: 12),
           Expanded(child: Text(title,
             style: const TextStyle(fontSize: 14, color: Color(0xFF1A1A1A)))),

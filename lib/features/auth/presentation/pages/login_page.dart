@@ -119,13 +119,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       _showSnack(_isLogin ? l.successLogin : l.successRegister, isError: false);
       await Future.delayed(const Duration(milliseconds: 600));
       if (!mounted) return;
-      // First time → onboarding, returning user → home
-      final onboardingDone = ref.read(onboardingProvider);
+      // Always show onboarding to confirm/change learning language
       Navigator.pushAndRemoveUntil(
         context,
-        MaterialPageRoute(builder: (_) => onboardingDone
-          ? const HomePage()
-          : const OnboardingPage()),
+        MaterialPageRoute(builder: (_) => const OnboardingPage()),
         (route) => false,
       );
     } else {
@@ -148,13 +145,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       _showSnack(l.successLogin, isError: false);
       await Future.delayed(const Duration(milliseconds: 600));
       if (!mounted) return;
-      // First time → onboarding, returning user → home
-      final onboardingDone = ref.read(onboardingProvider);
+      // Always show onboarding to confirm/change learning language
       Navigator.pushAndRemoveUntil(
         context,
-        MaterialPageRoute(builder: (_) => onboardingDone
-          ? const HomePage()
-          : const OnboardingPage()),
+        MaterialPageRoute(builder: (_) => const OnboardingPage()),
         (route) => false,
       );
     } else {

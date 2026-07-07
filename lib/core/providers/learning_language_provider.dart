@@ -1,25 +1,23 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-// ── Supported learning languages (only available ones) ────────────────────────
+// ── Supported learning languages ──────────────────────────────────────────────
 class LearningLang {
   final String code;
   final String flag;
   final String nativeName;
-  final String availableCourses;
 
   const LearningLang({
     required this.code,
     required this.flag,
     required this.nativeName,
-    required this.availableCourses,
   });
 }
 
 const kLearningLanguages = [
-  LearningLang(code: 'fr', flag: '🇫🇷', nativeName: 'Français',   availableCourses: '1 cours disponible'),
-  LearningLang(code: 'en', flag: '🇬🇧', nativeName: 'English',    availableCourses: 'Coming soon'),
-  LearningLang(code: 'bm', flag: '🌍', nativeName: 'Bamanankan', availableCourses: 'Bientôt disponible'),
+  LearningLang(code: 'fr', flag: '🇫🇷', nativeName: 'Français'),
+  LearningLang(code: 'en', flag: '🇬🇧', nativeName: 'English'),
+  LearningLang(code: 'bm', flag: '🌍', nativeName: 'Bamanankan'),
 ];
 
 // ── Providers ─────────────────────────────────────────────────────────────────
@@ -31,16 +29,25 @@ class LearningLanguageNotifier extends StateNotifier<String> {
     _load();
   }
 
+  bool _loaded = false;
+  bool get isLoaded => _loaded;
+
   Future<void> _load() async {
     final prefs = await SharedPreferences.getInstance();
     final saved = prefs.getString(_kLearningLangKey);
-    if (saved != null) state = saved;
+    if (saved != null && saved.isNotEmpty) state = saved;
+    _loaded = true;
   }
 
   Future<void> setLanguage(String code) async {
     state = code;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_kLearningLangKey, code);
+  }
+
+  Future<void> clearLanguage() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_kLearningLangKey);
   }
 }
 

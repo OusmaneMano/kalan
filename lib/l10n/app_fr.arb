@@ -212,8 +212,8 @@
   "includeQuiz": "Quiz par leçon",
   "includeOffline": "Accès hors-ligne",
   "includeCertificate": "Certificat de fin",
-  "aboutCourse": "À propos du cours",
-  "lessonList": "Contenu du cours",
+  "aboutCourse": "À propos",
+  "lessonList": "Contenu",
   "freeLesson": "Gratuit",
   "lockedLesson": "Verrouillé",
   "enrollFree": "Commencer gratuitement",
@@ -440,5 +440,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "bambaraNoteInfo": "Notes en français pour le moment • Vidéos en Bambara",
+  "frCoursesAvailable": "1 cours disponible",
+  "enCoursesAvailable": "1 cours disponible"
 }

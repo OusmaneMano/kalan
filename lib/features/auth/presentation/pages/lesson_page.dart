@@ -4,6 +4,8 @@ import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:kalan/l10n/app_localizations.dart';
 import 'package:kalan/core/providers/locale_provider.dart';
 import 'package:kalan/core/services/api_service.dart';
+import 'package:kalan/core/providers/learning_language_provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 const _kPrimary        = Color(0xFF534AB7);
 const _kPrimaryLight   = Color(0xFF7F77DD);
@@ -114,7 +116,7 @@ class _LessonPageState extends ConsumerState<LessonPage>
 
   Future<void> _loadQuiz() async {
     try {
-      final langCode = ref.read(localeProvider).languageCode;
+      final langCode = ref.read(learningLanguageProvider);
       final data = await ApiService().getQuiz(
         widget.lesson.lessonId, lang: langCode);
       if (!mounted) return;
@@ -202,7 +204,7 @@ class _LessonPageState extends ConsumerState<LessonPage>
   @override
   Widget build(BuildContext context) {
     final l        = AppLocalizations.of(context)!;
-    final langCode = ref.watch(localeProvider).languageCode;
+    final langCode = ref.watch(learningLanguageProvider);
 
     if (widget.lesson.isLocked) return _LockedView(l: l);
 
@@ -440,6 +442,15 @@ class _NotesTab extends StatelessWidget {
       child: Markdown(
       data: notes,
       padding: const EdgeInsets.all(16),
+      onTapLink: (text, href, title) async {
+        if (href == null) return;
+        final uri = Uri.parse(href);
+        await launchUrl(
+          uri,
+          mode: LaunchMode.platformDefault,
+          webOnlyWindowName: '_blank',
+  );
+},
       styleSheet: MarkdownStyleSheet(
         h1: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700,
           color: Color(0xFF1A1A1A)),
@@ -467,6 +478,11 @@ class _NotesTab extends StatelessWidget {
         listBullet: TextStyle(color: courseColor),
         strong: const TextStyle(fontWeight: FontWeight.w700,
           color: Color(0xFF1A1A1A)),
+        a: const TextStyle(
+          color: _kPrimary,
+          decoration: TextDecoration.underline,
+          decorationColor: _kPrimary,
+        ),
       ),
     ));
   }
