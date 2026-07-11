@@ -60,14 +60,14 @@ class _Course {
 }
 
 const _mockInProgress = [
-  _Course(id:'1', titleKey:'Java pour débutants', language:'Français',   topic:'Java',    instructor:'Mano Tech', isFree:true,  totalLessons:12, completedLessons:4, rating:4.9, icon:Icons.coffee_rounded,        color:Color(0xFF7F77DD)),
-  _Course(id:'2', titleKey:'Flutter — App mobile', language:'Bamanankan', topic:'Flutter', instructor:'Mano Tech', isFree:false, totalLessons:18, completedLessons:2, rating:4.8, icon:Icons.phone_android_rounded,  color:Color(0xFF1D9E75)),
+  _Course(id:'1', titleKey:'Java pour débutants',    language:'Français',   topic:'Java',    instructor:'Mano Tech', isFree:true,  totalLessons:12, completedLessons:4, rating:4.9, icon:Icons.coffee_rounded,       color:Color(0xFF7F77DD)),
+  _Course(id:'2', titleKey:'Flutter — app mobile',   language:'Français',   topic:'Flutter', instructor:'Mano Tech', isFree:false, totalLessons:12, completedLessons:2, rating:4.8, icon:Icons.phone_android_rounded, color:Color(0xFF1D9E75)),
 ];
 
 const _mockRecommended = [
-  _Course(id:'3', titleKey:'SQL & bases de données', language:'Français', topic:'SQL',    instructor:'Mano Tech', isFree:true,  totalLessons:10, completedLessons:0, rating:4.7, icon:Icons.storage_rounded,        color:Color(0xFF185FA5)),
-  _Course(id:'4', titleKey:'Spring Boot — API REST', language:'Français', topic:'Java',   instructor:'Mano Tech', isFree:false, totalLessons:15, completedLessons:0, rating:4.9, icon:Icons.api_rounded,            color:Color(0xFF534AB7)),
-  _Course(id:'5', titleKey:'Git & GitHub',           language:'Français', topic:'DevOps', instructor:'Mano Tech', isFree:true,  totalLessons:8,  completedLessons:0, rating:4.6, icon:Icons.merge_type_rounded,     color:Color(0xFFBA7517)),
+  _Course(id:'3', titleKey:'SQL et bases de données', language:'Français', topic:'SQL',         instructor:'Mano Tech', isFree:true,  totalLessons:12, completedLessons:0, rating:4.7, icon:Icons.storage_rounded,    color:Color(0xFF185FA5)),
+  _Course(id:'6', titleKey:'Spring Boot — API REST',  language:'Français', topic:'Spring Boot', instructor:'Mano Tech', isFree:false, totalLessons:12, completedLessons:0, rating:4.9, icon:Icons.api_rounded,        color:Color(0xFF534AB7)),
+  _Course(id:'7', titleKey:'Git et GitHub',           language:'Français', topic:'Git',         instructor:'Mano Tech', isFree:true,  totalLessons:12, completedLessons:0, rating:4.6, icon:Icons.merge_type_rounded, color:Color(0xFFBA7517)),
 ];
 
 // ── Page ─────────────────────────────────────────────────────────────────────

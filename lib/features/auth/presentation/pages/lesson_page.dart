@@ -1,11 +1,12 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:kalan/l10n/app_localizations.dart';
 import 'package:kalan/core/providers/locale_provider.dart';
 import 'package:kalan/core/services/api_service.dart';
 import 'package:kalan/core/providers/learning_language_provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 const _kPrimary        = Color(0xFF534AB7);
 const _kPrimaryLight   = Color(0xFF7F77DD);
@@ -51,13 +52,14 @@ class LessonArgs {
     langCode == 'en' && notesEn.isNotEmpty ? notesEn : notesFr;
 }
 
-// ── Mock quiz ─────────────────────────────────────────────────────────────────
+// ── Quiz model ────────────────────────────────────────────────────────────────
 class _QuizQ {
   final String question;
   final List<String> options;
   final int correctIndex;
+  final String? explanation;                       // ← NEW: pedagogical feedback
   const _QuizQ({required this.question, required this.options,
-    required this.correctIndex});
+    required this.correctIndex, this.explanation});
 }
 
 // ── Mock forum ────────────────────────────────────────────────────────────────
@@ -122,17 +124,22 @@ class _LessonPageState extends ConsumerState<LessonPage>
       if (!mounted) return;
       setState(() {
         _quiz = data.map((q) {
+          // Options are a JSON array string -> jsonDecode
           final optionsRaw = q['options'] as String? ?? '[]';
-          final options = (optionsRaw
-            .replaceAll('[', '')
-            .replaceAll(']', '')
-            .split(',')
-            .map((s) => s.trim().replaceAll('"', ''))
-            .toList());
+          List<String> options;
+          try {
+            options = (jsonDecode(optionsRaw) as List)
+                .map((e) => e.toString().trim())
+                .toList();
+          } catch (_) {
+            // Fallback for malformed data
+            options = [];
+          }
           return _QuizQ(
             question:     q['question'] as String? ?? '',
             options:      options,
             correctIndex: q['correctIndex'] as int? ?? 0,
+            explanation:  q['explanation'] as String?,   // ← NEW: from API
           );
         }).toList();
         _quizLoading = false;
@@ -299,7 +306,7 @@ class _LessonPageState extends ConsumerState<LessonPage>
           child: TabBarView(
             controller: _tabs,
             children: [
-              // Notes tab — real markdown content
+              // Notes tab
               _NotesTab(
                 notes: widget.lesson.notes(langCode),
                 courseColor: widget.lesson.courseColor,
@@ -308,23 +315,22 @@ class _LessonPageState extends ConsumerState<LessonPage>
               // Quiz tab
               _quizLoading
                 ? const Center(child: CircularProgressIndicator(color: _kPrimary))
-                :
-              _QuizTab(
-                l: l,
-                quiz: _quiz,
-                quizIndex: _quizIndex,
-                selectedOpt: _selectedOpt,
-                answered: _answered,
-                score: _score,
-                quizDone: _quizDone,
-                onAnswer: _answerQuiz,
-                onNext: _nextQuestion,
-                onRestart: () => setState(() {
-                  _quizIndex = 0; _selectedOpt = null;
-                  _answered = false; _score = 0; _quizDone = false;
-                  _loadQuiz();
-                }),
-              ),
+                : _QuizTab(
+                    l: l,
+                    quiz: _quiz,
+                    quizIndex: _quizIndex,
+                    selectedOpt: _selectedOpt,
+                    answered: _answered,
+                    score: _score,
+                    quizDone: _quizDone,
+                    onAnswer: _answerQuiz,
+                    onNext: _nextQuestion,
+                    onRestart: () => setState(() {
+                      _quizIndex = 0; _selectedOpt = null;
+                      _answered = false; _score = 0; _quizDone = false;
+                      _loadQuiz();
+                    }),
+                  ),
               // Forum tab
               _ForumTab(
                 l: l,
@@ -424,7 +430,7 @@ class _VideoPlayer extends StatelessWidget {
   }
 }
 
-// ── Notes tab — real markdown ─────────────────────────────────────────────────
+// ── Notes tab ─────────────────────────────────────────────────────────────────
 class _NotesTab extends StatelessWidget {
   final String notes;
   final Color courseColor;
@@ -440,51 +446,50 @@ class _NotesTab extends StatelessWidget {
 
     return SelectionArea(
       child: Markdown(
-      data: notes,
-      padding: const EdgeInsets.all(16),
-      onTapLink: (text, href, title) async {
-        if (href == null) return;
-        final uri = Uri.parse(href);
-        await launchUrl(
-          uri,
-          mode: LaunchMode.platformDefault,
-          webOnlyWindowName: '_blank',
-  );
-},
-      styleSheet: MarkdownStyleSheet(
-        h1: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700,
-          color: Color(0xFF1A1A1A)),
-        h2: TextStyle(fontSize: 16, fontWeight: FontWeight.w700,
-          color: courseColor),
-        h3: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600,
-          color: Color(0xFF1A1A1A)),
-        p: const TextStyle(fontSize: 14, color: _kTextSecondary, height: 1.7),
-        code: TextStyle(fontSize: 13, backgroundColor: const Color(0xFFF5F5F0),
-          color: courseColor, fontFamily: 'monospace'),
-        codeblockDecoration: BoxDecoration(
-          color: _kDark,
-          borderRadius: BorderRadius.circular(8),
-        ),
-        codeblockPadding: const EdgeInsets.all(16),
-        blockquoteDecoration: BoxDecoration(
-          color: _kPrimaryLighter,
-          borderRadius: BorderRadius.circular(8),
-          border: Border(left: BorderSide(color: _kPrimary, width: 3)),
-        ),
-        tableHead: const TextStyle(fontWeight: FontWeight.w700,
-          color: Color(0xFF1A1A1A)),
-        tableBody: const TextStyle(fontSize: 13, color: _kTextSecondary),
-        tableBorder: TableBorder.all(color: _kBorder),
-        listBullet: TextStyle(color: courseColor),
-        strong: const TextStyle(fontWeight: FontWeight.w700,
-          color: Color(0xFF1A1A1A)),
-        a: const TextStyle(
-          color: _kPrimary,
-          decoration: TextDecoration.underline,
-          decorationColor: _kPrimary,
+        data: notes,
+        padding: const EdgeInsets.all(16),
+        onTapLink: (text, href, title) async {
+          if (href == null) return;
+          final uri = Uri.parse(href);
+          await launchUrl(uri,
+            mode: LaunchMode.platformDefault,
+            webOnlyWindowName: '_blank');
+        },
+        styleSheet: MarkdownStyleSheet(
+          h1: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700,
+            color: Color(0xFF1A1A1A)),
+          h2: TextStyle(fontSize: 16, fontWeight: FontWeight.w700,
+            color: courseColor),
+          h3: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600,
+            color: Color(0xFF1A1A1A)),
+          p: const TextStyle(fontSize: 14, color: _kTextSecondary, height: 1.7),
+          code: TextStyle(fontSize: 13, backgroundColor: const Color(0xFFF5F5F0),
+            color: courseColor, fontFamily: 'monospace'),
+          codeblockDecoration: BoxDecoration(
+            color: _kDark,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          codeblockPadding: const EdgeInsets.all(16),
+          blockquoteDecoration: BoxDecoration(
+            color: _kPrimaryLighter,
+            borderRadius: BorderRadius.circular(8),
+            border: Border(left: BorderSide(color: _kPrimary, width: 3)),
+          ),
+          tableHead: const TextStyle(fontWeight: FontWeight.w700,
+            color: Color(0xFF1A1A1A)),
+          tableBody: const TextStyle(fontSize: 13, color: _kTextSecondary),
+          tableBorder: TableBorder.all(color: _kBorder),
+          listBullet: TextStyle(color: courseColor),
+          strong: const TextStyle(fontWeight: FontWeight.w700,
+            color: Color(0xFF1A1A1A)),
+          a: const TextStyle(
+            color: _kPrimary,
+            decoration: TextDecoration.underline,
+            decorationColor: _kPrimary,
+          ),
         ),
       ),
-    ));
+    );
   }
 }
 
@@ -510,6 +515,8 @@ class _QuizTab extends StatelessWidget {
     }
 
     if (quizDone) {
+      // Proportional thresholds: perfect / >= 60% / below
+      final passScore = (quiz.length * 0.6).ceil();
       return Center(child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -520,7 +527,7 @@ class _QuizTab extends StatelessWidget {
               color: Color(0xFF1A1A1A))),
           const SizedBox(height: 8),
           Text(score == quiz.length ? '🎉 Parfait !'
-            : score >= 2 ? '👍 Bien joué !' : '💪 Continue !',
+            : score >= passScore ? '👍 Bien joué !' : '💪 Continue !',
             style: const TextStyle(fontSize: 16, color: _kTextSecondary)),
           const SizedBox(height: 24),
           ElevatedButton(
@@ -611,19 +618,29 @@ class _QuizTab extends StatelessWidget {
         if (answered) ...[
           const SizedBox(height: 8),
           Container(
+            width: double.infinity,
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: selectedOpt == correct ? _kAccentLight : _kErrorLight,
               borderRadius: BorderRadius.circular(10)),
-            child: Row(children: [
-              Icon(selectedOpt == correct
-                ? Icons.check_circle_rounded : Icons.cancel_rounded,
-                color: selectedOpt == correct ? _kAccent : _kError, size: 18),
-              const SizedBox(width: 8),
-              Text(selectedOpt == correct ? l.quizCorrect : l.quizWrong,
-                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600,
-                  color: selectedOpt == correct
-                    ? const Color(0xFF27500A) : _kError)),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                Icon(selectedOpt == correct
+                  ? Icons.check_circle_rounded : Icons.cancel_rounded,
+                  color: selectedOpt == correct ? _kAccent : _kError, size: 18),
+                const SizedBox(width: 8),
+                Text(selectedOpt == correct ? l.quizCorrect : l.quizWrong,
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600,
+                    color: selectedOpt == correct
+                      ? const Color(0xFF27500A) : _kError)),
+              ]),
+              // ── NEW: pedagogical explanation from the API ──────────────
+              if (q.explanation != null && q.explanation!.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(q.explanation!,
+                  style: const TextStyle(fontSize: 12.5, height: 1.5,
+                    color: _kTextSecondary)),
+              ],
             ]),
           ),
           const SizedBox(height: 12),
